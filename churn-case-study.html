@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Predicting which telecom customers will leave | Albana Skeja</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head><body>
+<div class="top"><div class="in"><b><a href="index.html">Albana Skeja</a></b><nav aria-label="Pages"><a href="index.html">Home</a><a href="about.html">About</a><a href="finance.html">Finance</a><a href="data-science.html" aria-current="page">Data Science</a><a href="research.html">Research</a></nav><a class="btn main" href="about.html#contact">Contact</a></div></div>
+<main><header class="intro"><div class="in"><p class="back"><a href="data-science.html">Data Science</a></p><h1>Predicting which telecom customers will leave</h1></div></header><section><article class="case"><p class="lead">A telecom company wants to know which customers may leave, so it can offer them a reason to stay. The model uses data on contracts, internet, landline, security, tech support and streaming.</p>
+<ul class="nums"><li><b>93.33%</b>ROC AUC</li><li><b>88.20%</b>accuracy</li><li><b>81.82%</b>of leavers found (recall)</li><li><b>75.74%</b>precision</li><li><b>78.66%</b>F1 score</li></ul>
+<h2>How I built it</h2><p>I cleaned the data, handled missing values and kept the features that best predict churn. I chose CatBoost because it works well with categories. I checked it with cross-validation and tuned its settings.</p>
+<pre tabindex="0"><code># Prepare the Pool for training and validation
+train_pool = Pool(features_resample, target_resample)
+valid_pool = Pool(features_valid, target_valid)
+
+# Define parameters for the CatBoost model (using params_cv defined earlier)
+params_cv = {
+    &#x27;iterations&#x27;: 2000,
+    &#x27;depth&#x27;: 6,
+    &#x27;learning_rate&#x27;: 0.03,
+    &#x27;l2_leaf_reg&#x27;: 5,
+    &#x27;loss_function&#x27;: &#x27;Logloss&#x27;,
+    &#x27;eval_metric&#x27;: &#x27;AUC&#x27;,
+    &#x27;random_seed&#x27;: 42,
+    &#x27;verbose&#x27;: 0
+}
+# Train final model on the resampled dataset with evaluation set
+final_model = CatBoostClassifier(**params_cv)</code></pre>
+<h2>What the results mean</h2><p>The model finds about 82 of every 100 customers who leave. When it warns about a customer, it is right about 76 times in 100, so most offers go to customers who are really at risk.</p>
+<figure><img src="img/churn.webp" alt="Charts comparing monthly charges, tenure and expected total for customers who left and stayed"></figure>
+<h2>What I recommend</h2><ul><li><b>Keep the right customers.</b> Send personal offers, discounts or new services to the customers the model flags.</li><li><b>Focus the budget.</b> Give marketing and customer service time to customers at risk, and less to customers who are not.</li><li><b>Ask for feedback.</b> Learn from customers who left, and fix the common problems.</li><li><b>Keep checking the model.</b> Customer behavior changes, so the model needs new data over time.</li></ul><div class="go"><a class="btn main" href="data-science.html">More data projects</a></div></article></section></main>
+<footer><div class="in"><b>Albana Skeja</b><a href="about.html#contact">Contact</a><a href="https://www.linkedin.com/in/albana-skeja/">LinkedIn</a><a href="https://github.com/Alba-Sk">GitHub</a><small>This site has no cookies, forms or tracking. Articles and slides are shared for reading. Please cite the source if you use them. © 2026 Albana Skeja</small></div></footer>
+</body></html>
