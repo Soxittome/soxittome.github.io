@@ -18,6 +18,16 @@
 <li><span class="when">2024–2025</span><div><h3>Data science certificate, TripleTen</h3><p>Python, SQL, machine learning and feature engineering. Won a Code Jam in December 2024.</p><p><a href="data-science.html">See the projects</a></p></div></li>
 <li><span class="when">2025</span><div><h3>Real estate externship</h3><p>Forecast property prices in Oregon for a real estate broker, October to November.</p><p><a href="data-science.html#housing">See the project</a></p></div></li>
 </ol></section>
-<section class="tint" id="contact"><div class="head"><h2>Contact</h2><p class="lead">I am open to new opportunities in finance, data and research. You can also contact me to buy or set up my <a href="finance.html#work-with-me">finance KPI model</a>.</p></div><div class="go"><a class="btn main" href="https://www.linkedin.com/in/albana-skeja/">Message me on LinkedIn</a><a class="btn" href="https://github.com/Alba-Sk">GitHub</a></div></section></main>
-<footer><div class="in"><b>Albana Skeja</b><a href="about.html#contact">Contact</a><a href="https://www.linkedin.com/in/albana-skeja/">LinkedIn</a><a href="https://github.com/Alba-Sk">GitHub</a><small>This site has no cookies, forms or tracking. Articles and slides are shared for reading. Please cite the source if you use them. © 2026 Albana Skeja</small></div></footer>
+<section class="tint" id="contact"><div class="head"><h2>Contact</h2><p class="lead">I am open to new opportunities in finance, data and research. You can also contact me to buy or set up my <a href="finance.html#work-with-me">finance KPI model</a>.</p></div><div><form class="form" action="https://formspree.io/f/myejbvbr" method="POST"><label>Your name<input type="text" name="name" autocomplete="name" maxlength="100" required></label><label>Your email<input type="email" name="email" autocomplete="email" maxlength="200" required></label><label class="all">Message<textarea name="message" maxlength="5000" required></textarea></label><input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true"><div class="all send"><button class="btn main" type="submit">Send</button><p class="st" role="status"></p></div><p class="all note">I use your email only to reply to you.</p></form></div><script>const f=document.querySelector('.form'),st=f.querySelector('.st'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{
+  e.preventDefault(); b.disabled=true; st.className='st'; st.textContent='Sending…';
+  try{
+    const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
+    if(!r.ok){f.submit();return} // let Formspree show its own page, for example a spam check
+    f.reset(); st.textContent='Thank you. Your message was sent, and I will reply by email.';
+  }catch{st.className='st bad'; st.textContent='Your message was not sent. Please try again, or write to me on LinkedIn.'}
+  b.disabled=false;
+});
+</script><div class="go"><a class="btn" href="https://www.linkedin.com/in/albana-skeja/">LinkedIn</a><a class="btn" href="https://github.com/Alba-Sk">GitHub</a></div></section></main>
+<footer><div class="in"><b>Albana Skeja</b><a href="about.html#contact">Contact</a><a href="https://www.linkedin.com/in/albana-skeja/">LinkedIn</a><a href="https://github.com/Alba-Sk">GitHub</a><small>This site has no cookies or tracking. The contact form is sent through Formspree. Articles and slides are shared for reading. Please cite the source if you use them. © 2026 Albana Skeja</small></div></footer>
 </body></html>
